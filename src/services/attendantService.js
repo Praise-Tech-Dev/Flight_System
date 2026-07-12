@@ -1,4 +1,4 @@
-import api from "../api/mockApi";
+import api from "../api/mockAPI";
 
 /** GET /attendants */
 export async function fetchAttendants() {

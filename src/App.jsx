@@ -5,7 +5,7 @@ import AppLayout from './layout/AppLayout';
 import Dashboard from './pages/Dashboard/Dashboard';
 import Attendants from './pages/Attendants/Attendants';
 import Flights from './pages/Flights/Flights';
-import Incidents from './pages/incidents/Incidents';
+import Incidents from './pages/Incidents/Incidents';
 
 function App() {
 

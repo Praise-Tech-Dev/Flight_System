@@ -43,19 +43,19 @@ function forbidden(action) {
   return [403, { message: `You are not authorized to ${action}.` }];
 }
 
-// ---- GET /attendants -------------------------------------------------
+//  GET /attendants 
 
 mock.onGet("/attendants").reply(() => [200, _attendants]);
 
-// ---- GET /flights ------------------------------------------------------
+// GET /flights 
 
 mock.onGet("/flights").reply(() => [200, _flights]);
 
-// ---- GET /incidents ------------------------------------------------------
+//  GET /incidents 
 
 mock.onGet("/incidents").reply(() => [200, _incidents]);
 
-// ---- PUT /attendants/checkin ------------------------------------------
+// PUT /attendants/checkin
 
 mock.onPut("/attendants/checkin").reply((config) => {
   const role = getRole(config.headers);
@@ -79,13 +79,13 @@ mock.onPut("/attendants/checkin").reply((config) => {
   return [200, { ...attendant }];
 });
 
-// ---- PUT /flights/assign ------------------------------------------------
+// PUT /flights/assign 
 
 mock.onPut("/flights/assign").reply((config) => {
   const role = getRole(config.headers);
   const { attendantId, flightId } = JSON.parse(config.data);
 
-  // Rule 5: only Admin users can assign attendants to flights.
+  // Only Admin users can assign attendants to flights.
   if (!can(role, "assignFlight")) return forbidden("assign attendants");
 
   const attendant = _attendants.find((a) => a.id === attendantId);
@@ -112,7 +112,7 @@ mock.onPut("/flights/assign").reply((config) => {
   ];
 });
 
-// ---- POST /incidents ------------------------------------------------------
+// POST /incidents 
 
 mock.onPost("/incidents").reply((config) => {
   const role = getRole(config.headers);
@@ -122,7 +122,7 @@ mock.onPost("/incidents").reply((config) => {
 
   if (!can(role, "createIncident")) return forbidden("submit incidents");
 
-  // Rule 4 + section 12: attendant, flight, severity, description required.
+  // attendant, flight, severity, description required.
   if (!attendantId || !flightId || !severity || !description?.trim()) {
     return [
       400,

@@ -6,7 +6,7 @@ export default function Table({
   emptyMessage = "No records found.",
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="min-w-full border-collapse">
           {/* Table Header */}
@@ -15,7 +15,8 @@ export default function Table({
               {columns.map((column) => (
                 <th
                   key={column.key}
-                  className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-600"
+                  scope="col"
+                  className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 sm:px-6"
                 >
                   {column.title}
                 </th>
@@ -29,7 +30,7 @@ export default function Table({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-6 py-10 text-center text-slate-500"
+                  className="px-5 py-10 text-center text-slate-500 sm:px-6"
                 >
                   Loading...
                 </td>
@@ -38,7 +39,7 @@ export default function Table({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-6 py-10 text-center text-slate-500"
+                  className="px-5 py-10 text-center text-slate-500 sm:px-6"
                 >
                   {emptyMessage}
                 </td>
@@ -47,12 +48,12 @@ export default function Table({
               data.map((row) => (
                 <tr
                   key={row.id}
-                  className="transition-colors hover:bg-slate-50"
+                  className="transition-colors hover:bg-blue-50/40"
                 >
                   {columns.map((column) => (
                     <td
                       key={column.key}
-                      className="px-6 py-4 text-sm text-slate-700 whitespace-nowrap"
+                      className="whitespace-nowrap px-5 py-4 text-sm text-slate-700 sm:px-6"
                     >
                       {column.render ? column.render(row) : row[column.key]}
                     </td>

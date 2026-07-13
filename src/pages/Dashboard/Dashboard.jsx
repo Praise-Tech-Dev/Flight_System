@@ -28,6 +28,12 @@ const formatIncidentDate = (date) =>
     minute: "2-digit",
   }).format(new Date(date));
 
+const todayLabel = new Intl.DateTimeFormat("en-NG", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+}).format(new Date());
+
 export default function Dashboard() {
   const { summary, loading: summaryLoading, error: summaryError } = useSummary();
   const { flights, loading: flightsLoading } = useFlights();

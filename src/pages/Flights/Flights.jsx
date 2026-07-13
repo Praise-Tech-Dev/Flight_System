@@ -139,12 +139,12 @@ export default function Flights() {
   return (
     <div className="mx-auto space-y-6">
       <div>
-        <div>
+        {/* <div>
           <h1 className="text-2xl font-bold text-slate-900">Flights</h1>
           <p className="mt-1 text-sm text-slate-500">
             Assign available attendants to scheduled flights
           </p>
-        </div>
+        </div> */}
       </div>
 
       <Input
